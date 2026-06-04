@@ -1,0 +1,53 @@
+{
+  "tools_list": {
+    "method": "POST",
+    "url": "http://localhost:8080/mcp",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "1",
+      "method": "tools/list"
+    }
+  },
+
+  "search_products": {
+    "method": "POST",
+    "url": "http://localhost:8080/mcp",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "2",
+      "method": "tools/call",
+      "params": {
+        "name": "search_products",
+        "query": "laptop"
+      }
+    }
+  },
+
+  "get_product_details": {
+    "method": "POST",
+    "url": "http://localhost:8080/mcp",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "3",
+      "method": "tools/call",
+      "params": {
+        "name": "get_product_details",
+        "product_id": "P1001"
+      }
+    }
+  },
+
+  "check_inventory": {
+    "method": "POST",
+    "url": "http://localhost:8080/mcp",
+    "body": {
+      "jsonrpc": "2.0",
+      "id": "4",
+      "method": "tools/call",
+      "params": {
+        "name": "check_inventory",
+        "sku": "SKU1001"
+      }
+    }
+  }
+}
