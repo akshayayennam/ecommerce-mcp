@@ -10,6 +10,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.ecommerce.mcp.service.ProductService;
 
+import java.io.IOException;
+
+import org.springframework.http.MediaType;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+
+
 @RestController
 public class McpController {
 
@@ -19,8 +26,36 @@ public class McpController {
         this.productService = productService;
     }
 
+    @GetMapping(
+            value = "/mcp/sse",
+            produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public SseEmitter streamEvents() {
+
+        SseEmitter emitter =
+                new SseEmitter(Long.MAX_VALUE);
+
+        new Thread(() -> {
+
+            try {
+
+                emitter.send(
+                        SseEmitter.event()
+                                .name("connected")
+                                .data("MCP SSE Connected"));
+
+            } catch (IOException e) {
+
+                emitter.completeWithError(e);
+            }
+
+        }).start();
+
+        return emitter;
+    }
+
     @PostMapping("/mcp")
-    public McpResponse handleMcp(@RequestBody Map<String, Object> request) {
+    public McpResponse handleMcp(
+            @RequestBody Map<String, Object> request) {
 
         McpResponse response = new McpResponse();
 
@@ -28,6 +63,8 @@ public class McpController {
         response.setId(String.valueOf(request.get("id")));
 
         String method = String.valueOf(request.get("method"));
+
+        // KEEP ALL YOUR EXISTING CODE BELOW THIS
 
         if ("initialize".equals(method)) {
 
@@ -238,6 +275,8 @@ public class McpController {
                                 qty));
             }
         }
+        
+        
 
         return response;
     }
