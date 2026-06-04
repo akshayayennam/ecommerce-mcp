@@ -5,6 +5,7 @@ public class McpResponse {
     private String jsonrpc;
     private String id;
     private Object result;
+    private McpError error;
 
     public String getJsonrpc() {
         return jsonrpc;
@@ -28,5 +29,13 @@ public class McpResponse {
 
     public void setResult(Object result) {
         this.result = result;
+    }
+
+    public McpError getError() {
+        return error;
+    }
+
+    public void setError(McpError error) {
+        this.error = error;
     }
 }
