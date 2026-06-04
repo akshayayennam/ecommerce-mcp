@@ -43,22 +43,119 @@ public class McpController {
 
             Map<String, Object> result = new HashMap<>();
 
+            // search_products
             Map<String, Object> searchTool = new HashMap<>();
             searchTool.put("name", "search_products");
             searchTool.put("description", "Search products by keyword");
 
+            Map<String, Object> searchSchema = new HashMap<>();
+            searchSchema.put("type", "object");
+
+            Map<String, Object> searchProps = new HashMap<>();
+
+            Map<String, Object> queryField = new HashMap<>();
+            queryField.put("type", "string");
+
+            Map<String, Object> limitField = new HashMap<>();
+            limitField.put("type", "integer");
+
+            searchProps.put("query", queryField);
+            searchProps.put("limit", limitField);
+
+            searchSchema.put("properties", searchProps);
+
+            searchTool.put("inputSchema", searchSchema);
+
+            // get_product_details
             Map<String, Object> detailsTool = new HashMap<>();
             detailsTool.put("name", "get_product_details");
             detailsTool.put("description", "Get product details by product id");
 
+            Map<String, Object> detailsSchema = new HashMap<>();
+            detailsSchema.put("type", "object");
+
+            Map<String, Object> detailsProps = new HashMap<>();
+
+            Map<String, Object> productIdField = new HashMap<>();
+            productIdField.put("type", "string");
+
+            detailsProps.put("product_id", productIdField);
+
+            detailsSchema.put("properties", detailsProps);
+
+            detailsTool.put("inputSchema", detailsSchema);
+
+            // check_inventory
             Map<String, Object> inventoryTool = new HashMap<>();
             inventoryTool.put("name", "check_inventory");
             inventoryTool.put("description", "Check inventory by SKU");
 
+            Map<String, Object> inventorySchema = new HashMap<>();
+            inventorySchema.put("type", "object");
+
+            Map<String, Object> inventoryProps = new HashMap<>();
+
+            Map<String, Object> skuField = new HashMap<>();
+            skuField.put("type", "string");
+
+            inventoryProps.put("sku", skuField);
+
+            inventorySchema.put("properties", inventoryProps);
+
+            inventoryTool.put("inputSchema", inventorySchema);
+
+            // create_cart
+            Map<String, Object> cartTool = new HashMap<>();
+            cartTool.put("name", "create_cart");
+            cartTool.put("description", "Create a new cart");
+
+            Map<String, Object> cartSchema = new HashMap<>();
+            cartSchema.put("type", "object");
+
+            Map<String, Object> cartProps = new HashMap<>();
+
+            Map<String, Object> userField = new HashMap<>();
+            userField.put("type", "string");
+
+            cartProps.put("user_id", userField);
+
+            cartSchema.put("properties", cartProps);
+
+            cartTool.put("inputSchema", cartSchema);
+
+            // add_to_cart
+            Map<String, Object> addToCartTool = new HashMap<>();
+            addToCartTool.put("name", "add_to_cart");
+            addToCartTool.put("description", "Add product to cart");
+
+            Map<String, Object> addSchema = new HashMap<>();
+            addSchema.put("type", "object");
+
+            Map<String, Object> addProps = new HashMap<>();
+
+            Map<String, Object> cartIdField = new HashMap<>();
+            cartIdField.put("type", "string");
+
+            Map<String, Object> addProductField = new HashMap<>();
+            addProductField.put("type", "string");
+
+            Map<String, Object> qtyField = new HashMap<>();
+            qtyField.put("type", "integer");
+
+            addProps.put("cart_id", cartIdField);
+            addProps.put("product_id", addProductField);
+            addProps.put("qty", qtyField);
+
+            addSchema.put("properties", addProps);
+
+            addToCartTool.put("inputSchema", addSchema);
+
             result.put("tools", List.of(
                     searchTool,
                     detailsTool,
-                    inventoryTool));
+                    inventoryTool,
+                    cartTool,
+                    addToCartTool));
 
             response.setResult(result);
         }
@@ -111,6 +208,34 @@ public class McpController {
 
                 response.setResult(
                         productService.checkInventory(sku));
+            }
+
+            else if ("create_cart".equals(toolName)) {
+
+                String userId =
+                        String.valueOf(params.get("user_id"));
+
+                response.setResult(
+                        productService.createCart(userId));
+            }
+
+            else if ("add_to_cart".equals(toolName)) {
+
+                String cartId =
+                        String.valueOf(params.get("cart_id"));
+
+                String productId =
+                        String.valueOf(params.get("product_id"));
+
+                Integer qty =
+                        Integer.valueOf(
+                                String.valueOf(params.get("qty")));
+
+                response.setResult(
+                        productService.addToCart(
+                                cartId,
+                                productId,
+                                qty));
             }
         }
 
