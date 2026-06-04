@@ -26,20 +26,20 @@ public class McpController {
 
         response.setJsonrpc("2.0");
         response.setId(String.valueOf(request.get("id")));
-
+        
         String method = String.valueOf(request.get("method"));
 
-        if ("tools/list".equals(method)) {
+        if ("initialize".equals(method)) {
 
             Map<String, Object> result = new HashMap<>();
 
-            result.put("tools", List.of(
-                    "search_products",
-                    "get_product_details",
-                    "check_inventory"));
+            result.put("serverName", "ecommerce-mcp");
+            result.put("version", "1.0");
 
             response.setResult(result);
         }
+
+
         else if ("tools/call".equals(method)) {
 
             Map<String, Object> params =
