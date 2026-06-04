@@ -26,7 +26,7 @@ public class McpController {
 
         response.setJsonrpc("2.0");
         response.setId(String.valueOf(request.get("id")));
-        
+
         String method = String.valueOf(request.get("method"));
 
         if ("initialize".equals(method)) {
@@ -39,6 +39,44 @@ public class McpController {
             response.setResult(result);
         }
 
+        else if ("tools/list".equals(method)) {
+
+            Map<String, Object> result = new HashMap<>();
+
+            Map<String, Object> searchTool = new HashMap<>();
+            searchTool.put("name", "search_products");
+            searchTool.put("description", "Search products by keyword");
+
+            Map<String, Object> detailsTool = new HashMap<>();
+            detailsTool.put("name", "get_product_details");
+            detailsTool.put("description", "Get product details by product id");
+
+            Map<String, Object> inventoryTool = new HashMap<>();
+            inventoryTool.put("name", "check_inventory");
+            inventoryTool.put("description", "Check inventory by SKU");
+
+            result.put("tools", List.of(
+                    searchTool,
+                    detailsTool,
+                    inventoryTool));
+
+            response.setResult(result);
+        }
+
+        else if ("resources/list".equals(method)) {
+
+            Map<String, Object> result = new HashMap<>();
+
+            Map<String, Object> resource = new HashMap<>();
+
+            resource.put("name", "product-catalog");
+            resource.put("uri", "catalog.csv");
+            resource.put("description", "Static product catalog");
+
+            result.put("resources", List.of(resource));
+
+            response.setResult(result);
+        }
 
         else if ("tools/call".equals(method)) {
 
@@ -75,8 +113,6 @@ public class McpController {
                         productService.checkInventory(sku));
             }
         }
-
-
 
         return response;
     }

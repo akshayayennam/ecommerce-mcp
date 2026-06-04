@@ -1,0 +1,6 @@
+id,name,sku,price,stock
+P1001,Gaming Laptop,SKU1001,75000,15
+P1002,Wireless Mouse,SKU1002,999,50
+P1003,Mechanical Keyboard,SKU1003,2499,40
+P1004,Monitor,SKU1004,12000,20
+P1005,USB Hub,SKU1005,799,60
